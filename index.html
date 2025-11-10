@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        #header {
+            width: 100%;
+            height: 10vh;
+            background-color: rgb(49, 63, 74);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: sticky;
+            top: 0%;
+            z-index: 2;
+        }
+
+        .centerhead {
+            color: white;
+        }
+
+        .button {
+            border-radius: 30px;
+            padding: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            background-color: rgb(70, 187, 162);
+            color: white;
+            transition: background-color 0.4s linear, box-shadow 0.4s linear, transform 0.4s ease;
+            width: 250px;
+            height: 50px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: rgb(28, 114, 96);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+        }
+
+        .logo {
+
+            transition: transform 5s ease;
+        }
+
+        .logo:hover {
+            transform: rotate(-360deg);
+        }
+
+        #navbar {
+            position: sticky;
+            top: 10%;
+            background-color: rgb(56, 71, 82);
+            width: 100%;
+            color: white;
+            z-index: 2;
+
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-evenly;
+            list-style: none;
+            gap: 50px;
+        }
+
+        .nav>li:hover {
+            background-color: #63E6BE;
+            transition: background-color 0.5s ease;
+        }
+
+        #hero {
+            width: 100%;
+            height: 70vh;
+            margin-top: 0%;
+            padding-top: 100px;
+            display: flex;
+            justify-content: center;
+            background-color: rgb(42, 53, 61);
+            border-bottom-right-radius: 20%;
+            border-bottom-left-radius: 20%;
+            color: white;
+        }
+
+        #cardssection {
+            margin-top: 10%;
+            height: 80vh;
+            width: 100%;
+            /* border: 1px solid red; */
+        }
+
+        .cards {
+            height: 25vh;
+            width: 20%;
+            border: none;
+            border-radius: 25px;
+            box-shadow: 1px;
+            background-color: rgb(241, 241, 241);
+            transition: background-color 0.4s linear, box-shadow 0.4s linear, transform 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+            padding-top: 2%;
+            gap: 10px;
+        }
+
+        .cards:hover {
+            background-color: rgb(255, 255, 255);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+        }
+
+        #drcards {
+            margin-top: 5%;
+            height: 80vh;
+            width: 100%;
+        }
+
+        .underline::after {
+            content: "";
+            position: absolute;
+
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: #00d8a3;
+            border-radius: 2px;
+        }
+
+        #cards2 {
+            height: 120vh;
+            width: 100%;
+            margin-top: 10%;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-evenly;
+            background-color: #63E6BE;
+            padding: 5%;
+            color: white;
+            font-size: larger;
+        }
+
+        .stat {
+            display: flex;
+
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+            gap: 30px;
+        }
+
+        #mainfooter {
+            background-color: rgb(49, 63, 74);
+            padding: 30px;
+            line-height: 30px;
+
+        }
+
+        #mainfooter a {
+            text-decoration: none;
+            color: white;
+            transition: transform 0.4s linear, color 0.4s linear;
+        }
+
+        #mainfooter a:hover {
+            transform: translateX(20px);
+            color: #63E6BE;
+
+        }
+
+        .footer {
+            display: flex;
+            flex-direction: column;
+            width: 25%;
+        }
+
+        .footer-bottom {
+
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #b0b8bc;
+        }
+
+        footer h3 {
+            color: #63E6BE;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <header id="header">
+        <div class="logo">
+            <i class="fa-solid fa-square-plus" style="color: #63E6BE;font-size: 50px;"></i>
+        </div>
+
+
+
+        <div class="centerhead">
+            <h1>MediCare<strong style="color: rgb(1, 118, 96);">Central</strong></h1>
+        </div>
+
+        <div>
+            <button class="button">
+                <h3>Book Appoinment</h3>
+            </button>
+        </div>
+
+    </header>
+
+
+
+
+    <nav id="navbar">
+        <div>
+            <ul class="nav">
+                <li><i class="fa-solid fa-house"></i>&nbsp;&nbsp;Home</li>
+                <li><i class="fa-solid fa-stethoscope"></i>&nbsp;&nbsp;Docter & Specs</li>
+                <li><i class="fa-solid fa-gear"></i>&nbsp;&nbsp;Services</li>
+                <li><i class="fa-solid fa-circle-info"></i>&nbsp;&nbsp;About us</li>
+                <li><i class="fa-solid fa-headset"></i>&nbsp;&nbsp;Contact</li>
+            </ul>
+        </div>
+    </nav>
+
+
+
+    <section id="hero">
+
+
+        <div style="width: 30%;;border-bottom-left-radius: 25%; position: relative;">
+            <img src="https://medical-care-site.netlify.app/assets/hero-image.png" alt=""
+                style="position: absolute;left: 150px;z-index: 1;">
+        </div>
+
+
+        <div
+            style="width: 70%;border-bottom-right-radius: 25%;display: flex;flex-direction: column;padding-left: 30px;">
+            <h1 style="font-size: 70px;">Best Caring,<br><strong style="color: rgb(1, 118, 96);">Better
+                    HealthCare</strong></h1>
+            <p style="font-size: larger;">Experience world-class medical facilities and compassionate care 24/7. <br>
+                renowned surgeons use cutting-edge technology for minimal recovery time.</p>
+            <div style="padding-top: 20px;">
+                <button class="button">Book an Appoinment</button>&nbsp;&nbsp;
+                <button class="button">Contact us</button>
+            </div>
+        </div>
+    </section>
+    <section style="position: absolute; left: 20%;width: 80%;bottom: 40px;">
+        <div
+            style="width: 70%;height: 20vh;;display: flex;justify-content: center;align-items: center;flex-direction: column;background-color:rgb(56, 71, 82) ;border-radius: 20px">
+            <h1 style="color:rgb(1, 118, 96);text-align: left;">"Your Health is Our Lifeline."</h1>
+            <p style="color: white;text-align: left;">Meet our expert doctors dedicated to personalized and effective
+                treatment.</p>
+
+        </div>
+
+
+    </section>
+    <div>
+        <button class="button" style="position: absolute; bottom: 2%;left: 40%;">Talk to an expert</button>
+    </div>
+
+
+
+    <section id="cardssection">
+        <div style="display: flex;flex-direction: column;">
+            <div class="underline" style="text-align: center;margin-top: 10%;margin-bottom: 5%;">
+                <h1>OUR SPECIAL DOCTOR SPECIALITIES</h1>
+            </div>
+            <div style="display: flex;justify-content: center;align-items: center;gap: 20px;">
+                <div class="cards">
+                    <i class="fa-solid fa-brain" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Neurology</b></h3>
+                    <p>Expert care for brain and nervous system disorders.</p>
+                </div>
+                <div class="cards">
+                    <i class="fa-solid fa-bone" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Orthopedics</b></h3>
+                    <p>Joint, bone, and muscle repair and rehabilitation.</p>
+                </div>
+                <div class="cards">
+                    <i class="fa-solid fa-brain" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Neurology</b></h3>
+                    <p>Expert care for brain and nervous system disorders.</p>
+                </div>
+                <div class="cards">
+                    <i class="fa-solid fa-bone" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Orthopedics</b></h3>
+                    <p>Joint, bone, and muscle repair and rehabilitation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="drcards">
+        <div style="display: flex;flex-direction: column;justify-content: center;text-align: center;">
+            <div style="margin-bottom: 5%;color: #63E6BE;">
+                <h1>Meet Our Top Rated Doctors</h1>
+            </div>
+            <div style="display: flex;justify-content: center;gap: 30px;position: relative;">
+                <div class="cards"
+                    style="background-color: white; box-shadow: 1px 1px 10px;height: 50vh;background-image: url(https://medical-care-site.netlify.app/assets/hero-image.png) ;background-size: cover;">
+                    <div style="position: absolute;bottom:10%;">
+                        <h4>DOCTER ALAN WALKER</h4>
+                        <i>CARDIOLOGIST</i>
+                    </div>
+                </div>
+                <div class="cards"
+                    style="background-color: white; box-shadow: 1px 1px 10px;height: 50vh;background-image: url(https://medical-care-site.netlify.app/assets/hero-image.png) ;background-size: cover;">
+                    <div style="position: absolute;bottom:10%;">
+                        <h4>DOCTER ALAN WALKER</h4>
+                        <i>CARDIOLOGIST</i>
+                    </div>
+                </div>
+                <div class="cards"
+                    style="background-color: white; box-shadow: 1px 1px 10px;height: 50vh;background-image: url(https://medical-care-site.netlify.app/assets/hero-image.png) ;background-size: cover;">
+                    <div style="position: absolute;bottom:10%;">
+                        <h4>DOCTER ALAN WALKER</h4>
+                        <i>CARDIOLOGIST</i>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <button style="margin-top: 3%;text-align: center;" class="button">book an Appoinment today</button>
+            </div>
+        </div>
+    </section>
+    <section id="cards2">
+        <div>
+            <div class="underline" style="text-align: center;margin-bottom: 4%;">
+                <h1>
+                    Our Comprehensive Services
+                </h1>
+            </div>
+            <div style="display: flex;justify-content: center;gap: 20px;margin-bottom: 2%;">
+                <div class="cards">
+                    <i class="fa-solid fa-brain" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Neurology</b></h3>
+                    <p>Expert care for brain and nervous system disorders.</p>
+                </div>
+                <div class="cards">
+                    <i class="fa-solid fa-brain" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Neurology</b></h3>
+                    <p>Expert care for brain and nervous system disorders.</p>
+                </div>
+                <div class="cards">
+                    <i class="fa-solid fa-brain" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Neurology</b></h3>
+                    <p>Expert care for brain and nervous system disorders.</p>
+                </div>
+            </div>
+            <div style="display: flex;justify-content: center;gap: 20px;">
+                <div class="cards">
+                    <i class="fa-solid fa-bone" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Orthopedics</b></h3>
+                    <p>Joint, bone, and muscle repair and rehabilitation.</p>
+                </div>
+                <div class="cards">
+                    <i class="fa-solid fa-bone" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Orthopedics</b></h3>
+                    <p>Joint, bone, and muscle repair and rehabilitation.</p>
+                </div>
+                <div class="cards">
+                    <i class="fa-solid fa-bone" style="font-size: 35px;color: #63E6BE;"></i>
+                    <h3><b>Orthopedics</b></h3>
+                    <p>Joint, bone, and muscle repair and rehabilitation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <section class="stats">
+            <div class="stat">
+                <div>
+                    <i class="fas fa-user-md" style="font-size: 40px;margin-top: 10px;"></i>
+                </div>
+                <div>
+                    <h3>1500+</h3>
+                    <p>Total Patients Served</p>
+                </div>
+            </div>
+            <div class="stat">
+                <div>
+                    <i class="fas fa-stethoscope" style="font-size: 40px;margin-top: 10px;"></i>
+                </div>
+                <div>
+                    <h3>75</h3>
+                    <p>Expert Doctors</p>
+                </div>
+            </div>
+            <div class="stat">
+                <div>
+                    <i class="fas fa-bed" style="font-size: 40px;margin-top: 10px;"></i>
+                </div>
+                <div>
+                    <h3>200</h3>
+                    <p>Total Rooms</p>
+                </div>
+            </div>
+            <div class="stat">
+                <div>
+                    <i class="fas fa-award" style="font-size: 40px;margin-top: 10px;"></i>
+                </div>
+                <div>
+                    <h3>10+</h3>
+                    <p>Years of Service</p>
+                </div>
+            </div>
+        </section>
+        <section id="mainfooter">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>MediCare Central</h3>
+                    <p>Committed to providing the highest standards of healthcare excellence and compassion. Your
+                        trusted partner in health.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Meet the Doctors</a>
+                </div>
+
+                <div class="footer>
+        <h3>Contact & Location</h3>
+        <p><i class=" fas fa-map-marker-alt"></i>123 Health Ave, Wellness City, 90210</p>
+                    <p><i class="fas fa-phone"></i>(555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i>info@medicarecentral.com</p>
+                </div>
+
+                <div class="footer">
+                    <h3>Social Links</h3>
+                    <a href="#"><i class="fab fa-facebook"></i>Facebook</a>
+                    <a href="#"><i class="fab fa-twitter"></i>Twitter</a>
+                    <a href="#"><i class="fab fa-linkedin"></i>LinkedIn</a>
+                    <a href="#"><i class="fab fa-instagram"></i>Instagram</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2025 MediCare Central Hospital. All Rights Reserved.
+            </div>
+        </section>
+    </footer>
+</body>
+
+</html>
